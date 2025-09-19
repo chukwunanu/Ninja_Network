@@ -7,10 +7,15 @@
     <ul>
        @foreach($ninjas as $ninja)
             <li>
-                <x-card href="/premium/{{ $ninja['id'] }}" :highlight="$ninja['skill'] > 70">
-                    <h2>{{ $ninja['name'] }}</h2>
+                <x-card href="{{ route('premium.show', $ninja->id) }}" :highlight="$ninja['skill'] > 70">
+                    <div>
+                        <h3>{{ $ninja->name }}</h3>
+                        <p>{{ $ninja->dojo->name }}</p>
+                    </div>
                 </x-card>
             </li>
        @endforeach
     </ul>
+
+    {{ $ninjas->links() }}
 </x-layout>
